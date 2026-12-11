@@ -1,0 +1,25 @@
+# =============================================================================
+#  license-backup.timer — Timer systemd del backup diario de license
+#  Renderizado desde ARTEFACTOS_TRAE/I4_backup_timer/svc-backup.timer.template
+#  Instalar: sudo cp deploy/backup/license-backup.timer /etc/systemd/system/
+#            sudo systemctl daemon-reload
+#            sudo systemctl enable --now license-backup.timer
+# =============================================================================
+
+[Unit]
+Description=Backup diario de license (dispara license-backup.service)
+
+[Timer]
+# Programacion diaria. Para una hora concreta: OnCalendar=*-*-* 03:30:00
+OnCalendar=daily
+# Si el servidor estuvo apagado a la hora programada, ejecuta al arrancar.
+Persistent=true
+# Reparte la carga entre los servicios del Linode (no todos a la misma hora).
+RandomizedDelaySec=30m
+# Precision de disparo.
+AccuracySec=1min
+# Unit explicito (por defecto seria license-backup.service por convencion).
+Unit=license-backup.service
+
+[Install]
+WantedBy=timers.target

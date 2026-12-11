@@ -1,0 +1,18 @@
+{
+  "name": "suyoka-license",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SDK de licencias y actualizaciones para apps Electron de SUYOKA SOFTWARE.",
+  "main": "license-manager.js",
+  "license": "UNLICENSED",
+  "files": [
+    "license-manager.js",
+    "update-manager.js"
+  ],
+  "peerDependencies": {},
+  "peerDependenciesMeta": {
+    "electron-updater": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,266 @@
+openapi: 3.1.0
+info:
+  title: NAIRA License Service API
+  version: "1.0.0"
+  description: |
+    Servicio de licencias, entitlements y actualizaciones de NAIRA STUDIO.
+    Contrato usado por los SDK de `SDK/electron` (JS) y `SDK/python` (PyQt6).
+servers:
+  - url: https://license.naira-studio.com/api/v1
+    description: Produccion
+  - url: http://127.0.0.1:8057/api/v1
+    description: Local
+tags:
+  - name: keys
+  - name: licensing
+  - name: catalog
+  - name: releases
+  - name: backers
+
+paths:
+  /public-key:
+    get:
+      tags: [keys]
+      summary: Clave publica Ed25519 activa
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  public_key: { type: string }
+                  key_id: { type: string }
+                  algorithm: { type: string, const: ed25519 }
+
+  /activate:
+    post:
+      tags: [licensing]
+      summary: Activa un dispositivo y devuelve un token firmado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [license_key, product, machine_id]
+              properties:
+                license_key: { type: string, example: LIC-8F2A-8F2A-8F2A-8F2A }
+                product: { type: string, example: suyoka-pdf-toolkit }
+                machine_id: { type: string }
+                app_version: { type: string, example: "1.2.0" }
+                platform: { type: string, example: win }
+                os: { type: string, example: "10.0.22631" }
+      responses:
+        "200":
+          description: Token + entitlements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  key_id: { type: string }
+                  entitlements:
+                    type: array
+                    items: { $ref: "#/components/schemas/Entitlement" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /validate:
+    post:
+      tags: [licensing]
+      summary: Valida token o clave; puede devolver update_required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token: { type: string }
+                license_key: { type: string }
+                machine_id: { type: string }
+                app_version: { type: string }
+      responses:
+        "200":
+          description: Estado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid: { type: boolean }
+                  reason: { type: string }
+                  entitlements:
+                    type: array
+                    items: { $ref: "#/components/schemas/Entitlement" }
+                  update: { $ref: "#/components/schemas/UpdateResponse" }
+
+  /deactivate:
+    post:
+      tags: [licensing]
+      summary: Libera un dispositivo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [license_key, machine_id]
+              properties:
+                license_key: { type: string }
+                machine_id: { type: string }
+      responses:
+        "200": { description: "deactivated" }
+
+  /refresh:
+    post:
+      tags: [licensing]
+      summary: Renueva el token
+      responses:
+        "200": { description: "token nuevo" }
+
+  /products:
+    get:
+      tags: [catalog]
+      summary: Catalogo publico
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products:
+                    type: array
+                    items: { $ref: "#/components/schemas/Product" }
+
+  /products/{slug}:
+    get:
+      tags: [catalog]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /releases/latest:
+    get:
+      tags: [releases]
+      summary: Ultima release + mandatory / min_supported
+      parameters:
+        - { name: product, in: query, required: true, schema: { type: string } }
+        - { name: channel, in: query, schema: { type: string, enum: [stable, beta] } }
+        - { name: platform, in: query, schema: { type: string, enum: [win, mac, linux, any] } }
+        - { name: arch, in: query, schema: { type: string } }
+        - { name: current, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UpdateResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /releases/{product}/{channel}.json:
+    get:
+      tags: [releases]
+      summary: Feed electron-updater (generic provider)
+      parameters:
+        - { name: product, in: path, required: true, schema: { type: string } }
+        - { name: channel, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+
+  /backers/redeem:
+    post:
+      tags: [backers]
+      summary: Canjea una recompensa de Kickstarter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code: { type: string, example: KS-001 }
+                email: { type: string }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /entitlements:
+    get:
+      tags: [licensing]
+      summary: Derechos del cliente autenticado
+      responses:
+        "200": { description: OK }
+        "401": { $ref: "#/components/responses/Error" }
+
+components:
+  schemas:
+    Entitlement:
+      type: object
+      properties:
+        product: { type: string }
+        features:
+          type: array
+          items: { type: string }
+        updates_until:
+          type: [string, "null"]
+          format: date
+    UpdateResponse:
+      type: object
+      properties:
+        product: { type: string }
+        channel: { type: string }
+        current: { type: string }
+        update_available: { type: boolean }
+        update_required: { type: boolean }
+        entitled: { type: boolean }
+        latest:
+          type: [object, "null"]
+          properties:
+            version: { type: string }
+            released_at: { type: string, format: date-time }
+            mandatory: { type: boolean }
+            min_supported_version: { type: string }
+            yanked: { type: boolean }
+            changelog_md: { type: string }
+            artifacts:
+              type: array
+              items:
+                type: object
+                properties:
+                  platform: { type: string }
+                  arch: { type: string }
+                  kind: { type: string }
+                  url: { type: string }
+                  sha256: { type: string }
+                  size_bytes: { type: integer }
+    Product:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        platform: { type: string, enum: [electron, pyqt6, web, api] }
+        category: { type: string }
+        is_active: { type: boolean }
+    ErrorEnvelope:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    Error:
+      description: Error uniforme
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }

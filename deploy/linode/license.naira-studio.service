@@ -1,0 +1,27 @@
+[Unit]
+Description=license.naira-studio.com — Django Gunicorn (config.wsgi:application)
+Documentation=man:systemd.service
+After=network.target nginx.service
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/LICENSE_NAIRA_STUDIO
+EnvironmentFile=/etc/license.env
+ExecStart=/opt/LICENSE_NAIRA_STUDIO/venv/bin/gunicorn \
+    --bind 127.0.0.1:8046 \
+    --workers 2 --threads 4 --timeout 120 \
+    --access-logfile /var/log/license/access.log \
+    --error-logfile  /var/log/license/error.log \
+    --capture-output --enable-stdio-inheritance \
+    config.wsgi:application
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+KillSignal=SIGTERM
+Restart=always
+RestartSec=3
+RuntimeDirectory=license
+
+[Install]
+WantedBy=multi-user.target

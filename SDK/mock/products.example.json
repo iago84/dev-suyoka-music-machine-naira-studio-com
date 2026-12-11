@@ -1,0 +1,20 @@
+{
+  "products": [
+    {
+      "slug": "suyoka-pdf-toolkit",
+      "name": "Suyoka PDF Toolkit",
+      "platform": "electron",
+      "category": "documents",
+      "is_active": true,
+      "editions": [
+        {
+          "code": "perpetual",
+          "name": "Perpetuo",
+          "features": ["export", "batch", "ocr"],
+          "updates_months": 12,
+          "price_eur": "29.00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "product": "suyoka-pdf-toolkit",
+  "channel": "stable",
+  "current": "1.2.0",
+  "update_available": true,
+  "update_required": false,
+  "entitled": true,
+  "latest": {
+    "version": "1.3.0",
+    "released_at": "2026-12-01T10:00:00Z",
+    "mandatory": false,
+    "min_supported_version": "1.1.0",
+    "yanked": false,
+    "changelog_md": "### 1.3.0\n- Arreglado el merge de PDF con capas.\n- OCR mas rapido en documentos grandes.\n- Nuevo idioma: portugues.",
+    "artifacts": [
+      {
+        "platform": "win",
+        "arch": "x64",
+        "kind": "nsis",
+        "url": "https://license.naira-studio.com/dl/suyoka-pdf-toolkit/1.3.0/SuyokaPdfToolkit-Setup-1.3.0.exe",
+        "sha256": "9f2c0a1b4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8",
+        "size_bytes": 84213760
+      },
+      {
+        "platform": "mac",
+        "arch": "arm64",
+        "kind": "dmg",
+        "url": "https://license.naira-studio.com/dl/suyoka-pdf-toolkit/1.3.0/SuyokaPdfToolkit-1.3.0-arm64.dmg",
+        "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8a",
+        "size_bytes": 90578944
+      },
+      {
+        "platform": "linux",
+        "arch": "x64",
+        "kind": "AppImage",
+        "url": "https://license.naira-studio.com/dl/suyoka-pdf-toolkit/1.3.0/SuyokaPdfToolkit-1.3.0.AppImage",
+        "sha256": "b1c2d3e4f5061728394a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "size_bytes": 78849536
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+﻿{
+  "version": "0.1.0",
+  "proyecto": "suyoka-music-machine.naira-studio.com",
+  "app": "suyoka-music-machine.naira-studio.com",
+  "versionedAt": "2026-12-11T00:00:00+00:00",
+  "history": [
+    {
+      "version": "0.1.0",
+      "type": "minor",
+      "reason": "F1 scaffold + modulo SaaS ERP para crowdfunding",
+      "at": "2026-12-11T00:00:00+00:00"
+    }
+  ],
+  "_base": "0.0.0",
+  "tag": "0.1.0",
+  "branch": "main"
+}
+
+
+
+

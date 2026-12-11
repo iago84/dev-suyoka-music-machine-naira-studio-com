@@ -1,0 +1,10 @@
+{
+  "token": "eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiTkFJUkEtTElDIiwia2lkIjoiazEifQ.eyJsaWMiOiJMSUMtOEYyQS04RjJBLThGMkEtOEYyQSIsInByZCI6InN1eW9rYS1wZGYtdG9vbGtpdCIsImVkbiI6InBlcnBldHVhbCIsInN1YiI6IjxzaGEyNTYgY2xpZW50ZT4iLCJmZWF0IjpbImV4cG9ydCIsImJhdGNoIiwib2NyIl0sInVwZF91bnRpbCI6IjIwMjctMTItMDMiLCJtaW5fdmVyIjoiMS4yLjAiLCJtYXhfYWN0IjozLCJtaWQiOiI8c2hhMjU2IG1hY2hpbmVfaWQ-IiwiaWF0IjoxNzY0ODAwMDAwLCJleHAiOjE3OTYzMzYwMDAsIm5vbmNlIjoiZGVhZGJlZWZkZWFkYmVlZiJ9.PLACEHOLDER-SIGNATURE-BASE64URL",
+  "entitlements": [
+    {
+      "product": "suyoka-pdf-toolkit",
+      "features": ["export", "batch", "ocr"],
+      "updates_until": "2027-12-03"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# =============================================================================
+#  license-backup.service — Backup diario de BD+media de license.naira-studio.com
+#  Renderizado desde ARTEFACTOS_TRAE/I4_backup_timer/svc-backup.service.template
+#  Instalar: sudo cp deploy/backup/license-backup.service /etc/systemd/system/
+# =============================================================================
+
+[Unit]
+Description=Backup diario de license (BD + media, 0-Docker)
+# Se dispara desde el timer. network-online.target por si el volcado es remoto
+# (PostgreSQL en otro host, subida a S3...); con SQLite local es inocuo.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Backup a nivel de sistema: root puede leer /etc/license.env y escribir en
+# /var/backups.
+User=root
+Group=root
+WorkingDirectory=/opt/LICENSE_NAIRA_STUDIO
+# El propio script es autocontenido (carga el .env y valida los backups).
+ExecStart=/opt/LICENSE_NAIRA_STUDIO/deploy/backup/backup.sh
+
+# --- Hardening basico ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+# El prefijo '-' hace que la linea se ignore si /var/backups aun no existe.
+ReadWritePaths=-/var/backups
+
+# Timeout holgado: un pg_dump + tar de media puede tardar en discos lentos.
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

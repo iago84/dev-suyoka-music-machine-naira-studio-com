@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Signing (NUNCA subir claves)
+*.pem
+*.key
+.dev-signing-key*
+
+# Editores
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Node (SDK)
+node_modules/
+package-lock.json

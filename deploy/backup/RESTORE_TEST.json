@@ -1,0 +1,11 @@
+{
+  "ultima": "2026-12-03",
+  "origen": "local drill: db.sqlite3 -> sqlite3 .backup -> cp -> restored.sqlite3",
+  "resultado": "ok",
+  "metodo": "sqlite3 connection.backup() + restauracion por copia (mismo metodo que deploy/backup/backup.sh + restore.sh)",
+  "backup_bytes": 319488,
+  "restored_bytes": 319488,
+  "tablas": 24,
+  "sha256": "0eda42ed737abd26b8508e13620065b82f2035d3e2dce66697b8e42cc5b8fb67",
+  "nota": "Drill LOCAL con la BD de desarrollo. Tras el despliegue en Linode, repetir el drill mensual contra /var/backups/license/daily y actualizar este fichero (ver RECETAS/RECETA-06)."
+}
